@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>100 سؤال و جواب في HTML - باللهجة المصرية</title>
+  <style>
+    body{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; line-height:1.6; padding:20px; background:#f7f7f8; color:#111}
+    h1{font-size:1.6rem; margin-bottom:0.5rem}
+    ol{counter-reset:item; margin:0; padding:0}
+    li{list-style:none; margin:8px 0}
+    details{background:#fff; padding:12px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+    summary{font-weight:700; cursor:pointer}
+    p{margin:8px 0 0}
+    .meta{color:#666; font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <h1>100 سؤال و جواب في HTML (اللهجة المصرية) — مصطلحات برمجية باللغة الانجليزية زي ما هي</h1>
+  <p class="meta">الأسئلة معمقة وصعبة ونادرة قدر الإمكان. اضغط على السؤال عشان تشوف الجواب.</p>
+  <ol>
+
+    <li>
+      <details>
+        <summary>1) ايه الفرق الدقيق بين &lt;section&gt; و &lt;article&gt; من ناحية الـ semantic و accessibility؟</summary>
+        <p>الـ &lt;article&gt; بيمثل محتوى مستقل ممكن يتنشر لوحده (post, comment, widget)، أما &lt;section&gt; فهي عبارة عن تقسيم منطقي داخل الـ document، ومش لازم يكون مستقل. للـ accessibility الـ &lt;article&gt; بيوضح للـ assistive tech إن الجزء منفصل وقابل للمشاركة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>2) امتى لازم نستخدم role="presentation" أو role="none" على عناصر HTML؟</summary>
+        <p>لما العنصر وظيفته بس تزينة وما ليهوش معنى semantics (مثلاً عنصر تصميمي داخل قائمة) فبنحط role="presentation" أو "none" عشان نمنع الـ screen reader من معالجته كعنصر مهم.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>3) ازاي native HTML <form> بيختلف عن عمل نفس الحاجة باستخدام fetch/XHR من ناحية الـ UX و الـ accessibility؟</summary>
+        <p>الـ &lt;form&gt; الافتراضي بيجلب لـ built-in behaviors زي submit بتاع الـ Enter، validation، و focus order متوقع. لو استخدمت fetch لازم تعيد تنفيذ الحاجات دي يدويًا (focus management, keyboard handling, ARIA states) عشان ما تكسرش accessibility.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>4) ايه هو subresource integrity (SRI) وإزاي بنكتبه في &lt;script&gt; أو &lt;link&gt;؟</summary>
+        <p>SRI بيسمح لك تتحقق من تكامل ملف خارجي عبر attribute اسمه <code>integrity</code> مع قيمة hash زي <code>sha384-...</code>، وكمان بتحط <code>crossorigin</code> لو الملف من CDN. لو الhash اختلف المتصفح هيمنع التنفيذ.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>5) ازاي نستخدم <code>picture</code> مع <code>srcset</code> عشان نعمل responsive images حسب الـ DPR و التوافق مع browser؟</summary>
+        <p>باستخدام &lt;picture&gt; تقدر تحدد &lt;source&gt; بأحكام media queries و srcset تحتوي على صور بـ resolutions مختلفة (1x, 2x) أو widths مع descriptors (w). المتصفح يختار الأقرب للـ viewport و device-pixel-ratio.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>6) ايه الـ implications لما نحط inline SVG جوا الـ HTML بدل ما نستخدم &lt;img src="file.svg"&gt;؟</summary>
+        <p>Inline SVG بيديك full access للـ DOM داخل SVG (تقدر تضيف animations, focusable elements, aria). لكن بيكبر الـ HTML و ممكن يبقى less cacheable مقارنة بملف منفصل.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>7) ازاي HTML meta viewport بيأثر على layout و ليه important نحطه في صفحات موبايل؟</summary>
+        <p><meta name="viewport" content="width=device-width,initial-scale=1"> بيخلي الـ layout scale عشان يتناسب مع شاشة الموبايل. من غيره المتصفح هيعرض الصفحة كأنها على شاشة كبيرة ويعمل zoom out، وده يخرب responsive CSS.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>8) ازاي نكتب markup يكون resilient لو الـ CSS ماتحملش؟</summary>
+        <p>اعتمد على semantic HTML (headings, lists, forms), اجعل content مفهوم بدون CSS، استخدم progressive enhancement وavoid relying على presentational elements for structure.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>9) ايه اللي بيحصل لو فيه duplicate IDs في نفس الصفحة من ناحية الـ DOM و CSS selectors و getElementById؟</summary>
+        <p>في الـ DOM having duplicate IDs غير قانوني حسب spec. getElementById بيرجع أول عنصر يظهر، و CSS selectors زي <code>#id</code> هتطبق على كل العناصر اللي لها نفس الـ id في بعض browsers بس ده unpredictable وممكن يسبب bugs.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>10) ازاي نستخدم attribute <code>rel="preload"</code> و <code>as</code> لتحسين تحميل الموارد؟</summary>
+        <p>preload بتطلب من المتصفح يبدأ يحمل resource مهم (font, script, style) قبل ما يكتشفه. مهم تحدد <code>as="script|style|font|image"</code> عشان المتصفح يعرف priority و MIME. fonts محتاجين <code>crossorigin</code> في بعض الحالات.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>11) ايه الـ pitfalls لو استخدمت &lt;button&gt; جوه &lt;a&gt; أو العكس؟</summary>
+        <p>HTML ما بيسمحش بعناصر interactive متداخلة؛ وضع &lt;button&gt; داخل &lt;a&gt; يؤدي لسلوك غير متوقع و accessibility و validation issues. استخدم one interactive element أو non-interactive wrapper مع proper event handling.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>12) ازاي نكتب semantic markup للـ breadcrumbs و ايه الـ ARIA المناسب؟</summary>
+        <p>استخدم &lt;nav aria-label="breadcrumb"&gt; و داخلها &lt;ol&gt; للعناصر، وكل عنصر ممكن يكون &lt;li&gt; مع &lt;a&gt;. لو مش link استخدم aria-current="page" على العنصر الحالي.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>13) ايه الفرق بين &lt;iframe&gt; مع attribute sandbox وبين بدون؟</summary>
+        <p>sandbox بيقيد قدرات الـ iframe (prevents scripts, forms, same-origin) إلا لو رجعّت صلاحيات صراحة. استخدامه مهم لو حتشغل content من مصدر غير موثوق لحماية الـ parent page.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>14) ازاي نعمل accessible custom components (زي dropdown) من غير ما نخرب native semantics؟</summary>
+        <p>ابدأ من semantic elements لو ممكن؛ لو custom لازم تضيف ARIA roles (combobox, listbox), manage focus keyboard interactions (Arrow keys, Esc), and update aria-expanded/aria-activedescendant properly.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>15) ايه دور attribute <code>lang</code> في &lt;html&gt; و تحسين الـ accessibility و SEO؟</summary>
+        <p>تحديد <code>lang</code> بيساعد screen readers يختاروا pronunciation صحيحة، وكمان بيساعد محركات البحث و الـ TTS engines. مهم لما الصفحة فيها content بلغات متعددة تستخدم lang على المكونات المناسبة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>16) ازاي نستخدم <code>input type="file"</code> مع accept و multiple عشان نتحكم في الملفات المرفوعة؟</summary>
+        <p>attribute <code>accept</code> بيقترح أنواع mime أو extensions للـ file picker (مثلاً <code>image/*,.pdf</code>). <code>multiple</code> يسمح باختيار أكتر من ملف، لكن لازم تتحقق server-side برضه.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>17) ليه استخدام semantic HTML بيأثر على performance و rendering؟</summary>
+        <p>الـ browser parser بيقدر يهَمّز semantic elements أسرع ويعالج accessibility tree effiziently. كمان CSS selectors لو اعتمدت على semantics ممكن تكون أوضح وأحيانًا أسرع من استخدام class-heavy selectors.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>18) ازاي نستخدم <code>link rel="modulepreload"</code> مع ES modules؟</summary>
+        <p>modulepreload بيخلي المتصفح يحمل module graph الخاص بـ ES module قبل ما يتم import، مفيد لتقليل تأخير تنفيذ modules عند استخدام dynamic imports. بتكتب <code>&lt;link rel="modulepreload" href="/main.js"&gt;</code>.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>19) ايه الـ accessibility implications لاستخدام tabindex="-1" vs tabindex="0"؟</summary>
+        <p><code>tabindex="0"</code> يخلي العنصر focusable ضمن natural tab order، أما <code>-1</code> يسمح بالـ focus برمجياً بس مش من الـ keyboard tab. مفيد لإدارة focus traps و skip links.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>20) ازاي skip links بيحسنوا تجربة الـ keyboard users؟</summary>
+        <p>skip links زي &lt;a href="#main" class="skip"&gt; تخلي المستخدمين يتخطوا الـ navigation الطويلة ويروحوا للمحتوى الرئيسي بسرعة. لازم تكون مرئية عند focus.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>21) ايه الـ trade-offs بين استخدام inline styles vs external CSS من ناحية critical rendering path؟</summary>
+        <p>inline styles بتقلل render-blocking requests بس بزيادة HTML size وتمنع cache reuse؛ external CSS ممكن يتحمل بشكل منفصل ويتكاشف، بس بيكون render-blocking لحد ما يتحمل.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>22) امتى نستخدم <code>aria-hidden="true"</code> وامتى مانستخدمهاش؟</summary>
+        <p>استخدمها لما العنصر decoration بس ومالوش معنى للمستخدمين بالـ assistive tech. ماتحطهاش على عناصر interactive أو على content اللي لازم يوصل للـ screen readers لأن ده هيخفيه عنهم.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>23) ازاي نفهم browser parsing للـ HTML مع regard للcomments و conditional comments؟</summary>
+        <p>HTML comments بتتجاهلها الـ parser لكنها بتفضل في DOM ممكن تتشاف بالـ inspector. Conditional comments كانت feature قديمة للـ IE ومبقتش مدعومة؛ متعتمدش عليها دلوقتي.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>24) ايه اللي بيحصل لو استخدمت non-ASCII characters في attribute names أو IDs؟</summary>
+        <p>spec بيسمح بأحرف Unicode في id و attributes tertentu لكن ممكن تواجه compatibility issues مع CSS selectors أو JS methods. الأحسن تستخدم ASCII و kebab-case أو camelCase للـ attributes.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>25) ازاي نعمل lazy-loading للـ images وiframes باستخدام native attributes؟</summary>
+        <p>استعمل <code>loading="lazy"</code> على &lt;img&gt; و &lt;iframe&gt;؛ المتصفح هيتأخر تحميل العناصر لحد ما تكون قريبة من الـ viewport، وده يحسن performance و bandwidth.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>26) ايه الفارق بين <code>alt</code> و <code>aria-label</code> للصور؟</summary>
+        <p><code>alt</code> مخصص للـ &lt;img&gt; ويعرض كنص بديل لو الصورة ماتشتغلش، ومستخدم من screen readers. <code>aria-label</code> بيستخدم لو العنصر مش عنده semantic label لكن محتاج label للـ accessibility.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>27) ايه الـ pitfalls لو استخدمت &lt;h1&gt; كتير في الصفحة؟</summary>
+        <p>بالنسبة للSEO والـ accessibility الأحسن يكون عندك &lt;h1&gt; واحد معرف الصفحة؛ استخدام عدة &lt;h1&gt; ممكن يربك الـ document outline لكن HTML5 بيقبل multiple headings ضمن different sections؛ مع ذلك الأفضل تنظّم ال headings بشكل واضح.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>28) ازاي netizens ممكن يكتشفوا vulnerabilities في HTML forms زي open redirect أو CSRF، وإيه الحل؟</summary>
+        <p>open redirect يظهر لما action بتاخد URL من user بدون تحقق؛ حلها validate server-side وتمنع external redirects بدون whitelist. CSRF تتمنع باستخدام tokens (CSRF tokens) والتحقق على server-side.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>29) ايه الفرق بين &lt;label for="id"&gt; و وضع input داخل label من ناحية accessibility؟</summary>
+        <p>الاتنين بيربطوا الـ label بالـ input لكن <code>for</code> يسمح بفصل العنصرين في DOM، أما وضع input داخل label أبسط وعمل. المهم الربط يضمن click/focus synchronization.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>30) ازاي تحدد language direction (rtl/ltl) لعناصر داخلية مختلفة داخل نفس الصفحة؟</summary>
+        <p>حدد <code>dir="rtl"</code> أو <code>dir="ltr"</code> على العنصر أو استخدم CSS direction، وكمان خلي الـ lang مضبوط علشان الـ hyphenation و screen readers يشتغلوا صح.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>31) امتى تستخدم <code>meta http-equiv="Content-Security-Policy"</code> بدل ما تحطه في header server؟</summary>
+        <p>ممكن تستخدمه للصفحات الستاتيكية البسيطة، لكن الأفضل تحط CSP في HTTP headers server-side لأن المتصفح يتعامل معاها أسرع وأسهل في override وأمان أقوى.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>32) ازاي تبني HTML markup يدعم print styles كويس؟</summary>
+        <p>استخدم @media print في CSS لإخفاء navigation غير الضروري، استخدم semantic structure، وتأكد إن images و links تتعامل بشكل مناسب (مثلاً show URLs بجانب links إذا لازم).</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>33) ايه الظرف اللي يخلي استخدام &lt;canvas&gt; أحسن من SVG والعكس؟</summary>
+        <p>&lt;canvas&gt; مناسب للرندر السريع للرسوميات pixel-based و animations كثيفة؛ SVG أفضل للـ vector graphics بقى ممكن تتفاعل مع DOM وتتحكم في accessibility بسهولة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>34) ايه تأثير الـ order بتاع الـ script tags (defer, async, normal) على execution و parsing؟</summary>
+        <p>normal scripts بتحظر parsing لحد ما تخلص. <code>defer</code> يحمّلوا بالتوازي لكن ينفذوا بعد parsing وبترتيبهم. <code>async</code> ينفذوا فور ما يتحملوا ممكن قبل DOMContentLoaded وبمعدل غير مرتب مع بعض.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>35) ازاي تتعامل مع legacy browsers لو محتاج HTML features حديثة؟</summary>
+        <p>استخدم progressive enhancement و feature detection، polyfills للـ JS لو لازم، و fallback markup/CSS للتأكد إن المحتوى الأساسي لسه متاح.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>36) ايه best practice للـ accessibility لما تستخدم modals؟</summary>
+        <p>اجعل الـ modal role="dialog" مع aria-modal="true"، حجز الـ focus داخل الـ modal (focus trap)، رجع التركيز للعناصر الأصلي بعد الإغلاق، وقدم escape keyboard support.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>37) ازاي تستخدم <code>rel="noopener noreferrer"</code> لما تعمل links خارجية وليه؟</summary>
+        <p>لو بتفتح link بـ target="_blank" ضيف rel="noopener noreferrer" عشان تمنع الـ new page من الوصول للـ window.opener وبالتالي تقلل risk of tabnabbing و data leakage.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>38) ايه هو document fragment وازاي تستفيد منه لما تبعت content كتير للـ DOM؟</summary>
+        <p>DocumentFragment هو container خفيف تقدر تبني جوا DOM nodes كتير وبعد كده تضيفه مرة واحدة للـ document عشان تقلل reflows و repaints ويحسن performance.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>39) ازاي تستغل HTML template element &lt;template&gt; في dynamic UIs؟</summary>
+        <p>&lt;template&gt; بيخزن markup غير rendered؛ تقدر cloneNode(true) وتعدل عليه وتضيفه للـ DOM عند الحاجة. مفيد للـ client-side rendering من غير innerHTML hacks.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>40) ازاي تتعامل مع form autofill و browser autocomplete عشان تحافظ على privacy والـ UX؟</summary>
+        <p>حدد attributes زي autocomplete="name"/"email"، استخدم autocomplete="off" بحذر. حقق server-side إن الحقول المحفوظة مش تكشف بيانات حساسة، ووفر controls لحذف saved data لو مطلوب.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>41) ايه الفروقات بين &lt;meta charset&gt; في head و BOM encoding على مستوى الملف؟</summary>
+        <p>BOM (Byte Order Mark) بتحدد الترميز عند قراءة الملف، لكن <meta charset="utf-8"> داخل HTML ضروري لو السيرفر مش بيعطي header صحيح. الأفضل تخلي السيرفر يرسل correct Content-Type header مع charset.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>42) ازاي HTML forms بتتعامل مع encoding لما تبعت بيانات فيها ملفات (multipart/form-data)؟</summary>
+        <p>multipart/form-data بيكسر الـ body لجزء لكل field مع boundaries ويستخدم للـ file uploads. السيرفر بيحلل الـ boundaries ويستخرج الملفات/الحقول. لازم تضمن size limits و server-side validation.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>43) ايه تاثير استخدام data-* attributes على performance و maintainability؟</summary>
+        <p>data-* convenient لتخزين metadata على الDOM من غير pollution، لكن لو بتعتمد عليهم كتير بدل state management ممكن يقلل maintainability. performance impact بسيط لو مفيش كثرة قراءة/كتابة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>44) ازاي تتأكد إن صفحة HTML صالحة لprint-to-PDF ويحتفظ بالـ headings و page breaks؟</summary>
+        <p>استخدم CSS properties زي page-break-before/after/inside أو break-inside و break-after، نظم headings logically وكمان استخدم @media print لتحسين layout.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>45) ايه اللي بتحسسه للـ browser لو استخدمت <code>defer</code> على inline script؟</summary>
+        <p>attribute defer على inline script غير معقول لأن defer مخصص للـ external scripts. المتصفح عادة هيتجاهل defer لو script inline و هيشتغل في مكانه.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>46) ازاي تحمي صفحة HTML من clickjacking؟</summary>
+        <p>استخدم HTTP header <code>X-Frame-Options: DENY|SAMEORIGIN</code> أو CSP frame-ancestors لتمنع تحميل الصفحة داخل iframe من مصادر غير موثوقة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>47) ازاي تتعامل مع progressive web app manifest و link rel="manifest" في HTML؟</summary>
+        <p>ضع &lt;link rel="manifest" href="/manifest.json"&gt; في head. Manifest بيحدد icons, name, display mode. لازم يكون JSON صحيح وserved with correct MIME type عشان browsers يقروه.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>48) ايه أحسن طريقة لتنفيذ localization داخل HTML templates للـ server-side rendering؟</summary>
+        <p>استعمل placeholders semantic (مثلاً &lt;span data-i18n="key"&gt;) و render النصوص من اللغة المناسبة على الـ server قبل الارسال. احفظ direction و lang attributes صح.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>49) ازاي HTML بتشتغل مع Service Workers فيما يخص caching و offline experience؟</summary>
+        <p>Service Worker يشغل intercept للـ requests ويقدر يرد من cache أو network. HTML requests ممكن تُcache لكن خليك حذر مع navigation requests وِµ استراتيجيات مثل network-first أو cache-first على حسب حاجتك.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>50) ايه هو difference بين innerHTML و textContent و امتى تستخدم كل واحد في ال performance و security؟</summary>
+        <p>innerHTML بيرجع/يعيّن HTML markup ويعمل parsing (عرضه XSS risk لو غير sanitized). textContent بيرجع النص الصافي ويكون أسرع وأأمن لو عايز تعرض text دون HTML.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>51) ازاي تستخدم <code>srcDoc</code> في &lt;iframe&gt; وليه ممكن يبقى مفيد؟</summary>
+        <p>attribute <code>srcdoc</code> يسمح تبعت HTML مباشر للـ iframe بدل URL؛ مفيد للعزل و لتوليد previews بدون hosting منفصل، لكن cross-origin behavior مختلفة وممكن تكون محدودة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>52) ازاي تحط structured data (JSON-LD) داخل HTML بدون ما تأثر على performance؟</summary>
+        <p>حط &lt;script type="application/ld+json"&gt; داخل head أو قبل نهاية body، خليه صغير ومنظم. متنساش minify لو كبير لكن محتفظ بالـ readability لو بتعدل يدوي.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>53) ايه احسن طريقة لتوفير فونتات محلية وتفادي FOUT و FOIT؟</summary>
+        <p>استعمل font-display: swap في @font-face عشان تقلل FOIT؛ preload للـ critical fonts مع rel="preload" و as="font" و crossorigin لو لازم. وقدم fallback fonts مناسبة للـ fallback chain.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>54) ازاي تكتب HTML يتحمل print-to-speech و screen readers لو الميديا فيها complex visualizations؟</summary>
+        <p>قدّم descriptions نصية بديلة (aria-describedby أو offscreen text), استخدم summaries و tables مع proper headers لو الداتا tabular، وقدم longdesc أو separate page لو visualization كبير.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>55) ايه الـ consequences لو خليت <code>display:none</code> على عنصر يحتوي على form inputs؟</summary>
+        <p>inputs داخل display:none مش focusable و مش متاحة للـ screen readers في العادة، لكن باقي قيمهم ترسل في الـ form عند submit. لو محتاج accessibility خليهم visually hidden بدل display:none.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>56) ازاي HTML template injection بيحصل وازاي تمنعه؟</summary>
+        <p>بيحصل لما user-controlled content يُـinsert كـ HTML بدون sanitization. الحل sanitize inputs server-side وescape قبل الrender أو استخدم safe templating libraries اللي بتمنع injection.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>57) ايه الفرق بين &lt;main&gt; و landmark roles في ARIA؟</summary>
+        <p>&lt;main&gt; هو semantic landmark مخصص للمحتوى الرئيسي؛ ARIA landmarks زي role="main" تعمل نفس الوظيفة لو العنصر غير semantic. استخدام العناصر semantic افضل لو متاح.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>58) ازاي HTML و CSS يقدروا يدعموا high-contrast modes المستخدم في OS level؟</summary>
+        <p>استجب لـ prefers-contrast media query و ensure sufficient contrast ratios. متحطش صور أو عناصر بتعتمد على color فقط للتواصل; استخدم outlines و focus indicators مرئية.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>59) ازاي تدير large DOM trees عشان ماتأثرش على performance لما تعمل updates كتيرة؟</summary>
+        <p>استخدم virtual DOM approaches أو batched updates، DocumentFragment عند الinsert، و avoid layout thrashing عن طريق قراءة كل القياسات قبل الكتابة، واستخدم requestAnimationFrame للanimation-related updates.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>60) في HTML ايه أفضل طريقة لتمثيل complex data grid accessible؟</summary>
+        <p>لو table حقيقي استخدم &lt;table&gt; مع &lt;thead&gt;, &lt;tbody&gt;, proper &lt;th scope&gt;. لو grid تفاعلي استخدم role="grid" مع aria-colcount, aria-rowcount, aria-selected, و keyboard navigation (Arrow keys).</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>61) ازاي تستخدم <code>rel="prefetch"</code> و <code>rel="prerender"</code> وامتى كل واحد مناسب؟</summary>
+        <p>prefetch يحمّل resources متوقعة للاستخدام في المستقبل بمنخفض priority. prerender بيحاول يرندر صفحة كاملة في الخلفية (مكلف) ومش مناسب دايماً. استخدم prerender بحذر عشان مايستهلكش bandwidth.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>62) ازاي HTML بتتعامل مع decimal separators في input type="number" حسب locale؟</summary>
+        <p>input type="number" يتوقع dot كـ decimal separator بغض النظر عن لغة الواجهة. لو عايز localization استخدم input type="text" مع parsing/validation حسب locale أو استخدم libraries داعمة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>63) ازاي تضمن reading order صحيح لما تستخدم CSS grid أو flex مع عناصر visual rearrangement؟</summary>
+        <p>لو غيرت visual order باستخدام CSS properties (order, grid-auto-flow) خلي الDOM order يعكس reading order أو استخدم aria-flowto بحذر. الأحسن إن DOM يتبع المحتوى المنطقي وCSS يعالج العرض فقط.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>64) ايه اللي بيحصل لو تحملت صفحة HTML بدون Content-Type header؟</summary>
+        <p>المتصفح هيحاول يخمن الترميز ونوعية المحتوى؛ ممكن يؤدي ل rendering issues أو charset mismatch. الأفضل السيرفر يرسل Content-Type صحيح مع charset.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>65) ازاي تضيف microdata attributes (schema.org) على عناصر HTML بطريقة آمنة و maintainable؟</summary>
+        <p>استخدم attributes زي itemscope, itemtype, itemprop على العناصر المناسبة، واحتفظ بقوالب بسيطة أو helpers في server-side rendering لتفادي duplication و ensure valid JSON-LD كبديل لو معقد.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>66) ازاي HTML و HTTP يتعاملوا مع content negotiation للغات مختلفة؟</summary>
+        <p>الـ server ممكن يستخدم Accept-Language header عشان يرجع النسخة المناسبة أو يعيد توجيه. لكن الأفضل تكون URLs منفصلة لكل لغة (مثلاً /en/ و /ar/) عشان cache و SEO أفضل.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>67) ازاي تبني accessible data table اللي فيه sorting و pagination؟</summary>
+        <p>احتفظ ب&lt;table&gt; structure، استخدم buttons في &lt;th&gt; لعناصر sorting مع aria-sort attribute، ووفّر pagination controls accessible (rel="next"/"prev" و aria-labels و keyboard focus).</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>68) ايه اللي لازم تعرفه عن HTML forms و Content Security Policy (CSP) بالنسبة لـ inline scripts و eval؟</summary>
+        <p>CSP by default يمنع inline scripts و eval لو محدد. لو forms بتعتمد على inline event handlers هتتعطل؛ الحل نقل JS لملفات خارجية مع hash أو nonce في الـ CSP لتسمح بتنفيذ معين.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>69) ازاي تستخدم <code>hidden</code> attribute و ازاي يختلف عن aria-hidden و display:none؟</summary>
+        <p><code>hidden</code> attribute اساساً بيخفي العنصر من العرض و accessibility tree في معظم UAs. aria-hidden يعطيك تحكم اكبر؛ display:none تأثيره CSS بس. استخدم كل واحد حسب الحاجة وراجع support.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>70) ازاي التعامل مع decimals و localization لما تعرض أرقام داخل HTML؟</summary>
+        <p>اعتمد على Intl.NumberFormat في JS أو formatting على server-side علشان تعرض الأرقام حسب locale (separators, groupings) بدل ما تعتمد على string manipulation.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>71) ازاي HTML بتتعامل مع progressive enhancement للـ animations لو المستخدم معطل ال motion؟</summary>
+        <p>استجب لprefers-reduced-motion media query وقلل أو الغي animations لو المستخدم اختار reduced motion عشان تجنب دوخة أو مشاكل وصولية.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>72) ازاي تستخدم <code>aria-live</code> regions بشكل آمن؟</summary>
+        <p>استخدم aria-live="polite" أو "assertive" لمناطق التحديث الديناميكي (alerts, notifications). تجنب تحديثات كتير ومزعجة، واضبط role="status" للرسائل الخفيفة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>73) ايه الـ considerations لو عايز تعمل right-to-left layout responsive مع Arabic content؟</summary>
+        <p>حدد dir="rtl"، راجع mirroring للicons و layout components، اتأكد من قراءة order و text alignment، واختبر على browsers مختلفة لأن بعض الـ CSS properties محتاجة adjustments.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>74) ازاي تكتب HTML يشتغل كويس كـ embedded widget داخل مواقع تانية؟</summary>
+        <p>اعزل CSS و JS لتجنب collisions (scoped classes, Shadow DOM لو ممكن)، خليك محترم للparent document (avoid global side-effects)، وقدم configuration عبر attributes أو postMessage للـ communication cross-origin.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>75) ازاي تعمل accessible image map في HTML؟</summary>
+        <p>image map legacy لكن لو محتاج استخدم &lt;map&gt; مع &lt;area&gt; وعلامات aria-label للـ areas، وقدم بدائل نصية للوصف، أو استخدم buttons positioned فوق الصورة بدل map.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>76) ازاي HTML تؤثر على SEO لما تستخدم canonical tags غلط؟</summary>
+        <p>canonical غلط ممكن يوجه محركات البحث لنسخة غير صحيحة ويقلل ranking للصفحات المهمة. استخدم rel="canonical" فقط للصفحات اللي نفس المحتوى وضمن domain الصحيح.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>77) ازاي تتعامل مع form validation browser-native vs custom validation؟</summary>
+        <p>الـ native validation سريع وأسهل لكن محدود في customization. لو عايز UX مخصوص استخدم custom validation لكن حافظ على basic browser validation أو replicate behaviors (focus, error announcements) لضمان accessibility.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>78) ايه الفرق بين <code>button type="button"</code> و <code>type="submit"</code> و default behavior؟</summary>
+        <p>type="submit" بيسبب إرسال الـ form لما يتضغط، type="button" ملوش تأثير افتراضي وبيستخدم لأحداث JS. لو ماتفّش type, default على بعض العناصر يكون "submit" خصوصًا داخل forms.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>79) ازاي HTML بتتعامل مع robots meta tags و تأثيرهم على indexing؟</summary>
+        <p><meta name="robots" content="noindex, nofollow"> بيطلب من محركات البحث عدم index الصفحة أو تتبع الروابط. لكن بعض المحركات ممكن تتجاهلها لو فيه conflicting signals (مثلاً sitemap).</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>80) ازاي تستخدم <code>picture-in-picture</code> للـ video tags من ناحية HTML API؟</summary>
+        <p>HTMLVideoElement عنده requestPictureInPicture() لتفعيل PiP في browsers المدعومة، وdisable عبر exitPictureInPicture(). لازم تتعامل مع user gesture policies لأن بعض المتصفحات تتطلب تفاعل مباشر.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>81) ازاي HTML بتتعامل مع link relations زي prev/next و تأثيرهم على navigation و prefetch؟</summary>
+        <p>link rel="next"/"prev" بيساعد الكاش ومحركات البحث في فهم pagination sequence، وبعض browsers أو agents ممكن يستخدمهم لل prefetch أو reading navigation.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>82) ازاي تبني accessible tree view باستخدام HTML و ARIA؟</summary>
+        <p>استخدم role="tree" على container، role="treeitem" على nodes، aria-expanded لnodes القابلة للفتح، و keyboard controls (Arrow keys, Home, End). وفر aria-level و aria-setsize لو لازم.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>83) ازاي تتعامل مع browser autofill styles اللي بتغير شكل inputs؟</summary>
+        <p>بعض browsers يضيفوا internal styles (yellow background). استخدم pseudo-classes زي :-webkit-autofill و override styles مع الحذر، وممكن تستخدم background-clip أو box-shadow بدل background-color.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>84) ايه أفضل ممارسات لكتابة accessible tables اللي فيها rowspan و colspan؟</summary>
+        <p>حدد headers باستخدام &lt;th scope="col"|"row"&gt;، واستخدم id و headers attributes لو التباعد معقد، وتأكد إن reading order منطقي و semantic.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>85) ازاي تستعمل <code>dialog</code> element native بدل custom modal وامتى؟</summary>
+        <p>&lt;dialog&gt; native بيدعم بعض behaviors out-of-the-box (modal display, showModal), لكن متغير الدعم بين browsers؛ لو تدعمه بيقل الشغل اليدوي، وإلا fallback مطلوب.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>86) ازاي تعمل accessible charts (مثلاً bar chart) في HTML؟</summary>
+        <p>قدم accessible alternatives: table of data، aria-labels، descriptive summaries، و aria-describedby يشير للنص اللي يوصف الرسم. لو SVG استعمل roles and titles داخل SVG للعناصر.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>87) ازاي HTML بتتعامل مع large inline data (مثل base64 images) من ناحية performance و caching؟</summary>
+        <p>inline base64 بيزود حجم الـ HTML و يمنع caching منفصل؛ مفيد لsmall icons لكن للصور الكبيرة استخدم ملفات منفصلة للاستفادة من cache وتقليل payload الصفحة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>88) ازاي تنفذ keyboard accessible sortable lists؟</summary>
+        <p>استعمل role="list" و role="listitem" مع drag-and-drop ARIA patterns، أو وفر controls لتحريك العناصر (move up/down) مع keyboard handlers وannounce التغييرات عبر aria-live.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>89) ازاي HTML بتتعامل مع long running requests and streaming responses (SSE, fetch streaming)؟</summary>
+        <p>SSE و streaming responses يخلّوا الصفحة تتلقى data تدريجياً. HTML نفسه مش معني لكن لازم تدير DOM updates بحذر (batching) وتستخدم aria-live للمحتوى الديناميكي لو مناسب.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>90) ايه اللي يحصل لو تستخدم inline event handlers (onclick) من ناحية CSP و maintainability؟</summary>
+        <p>inline handlers ممكن يتصادموا مع CSP اللي يمنع inline scripts، وكمان يقلل من maintainability لأن JS موزع في الHTML. الأفضل فصل JS وattach event listeners برمجياً.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>91) ازاي تستخدم picture element لresponsive art direction مش بس responsive sizes؟</summary>
+        <p>باستخدام &lt;source media="(min-width:...)" srcset="..."> تقدر تقدم crop مختلف أو image variant مخصوص لكل breakpoint بدل الاعتماد على نفس الصورة scaled.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>92) ازاي تتعامل مع text orientation و glyph shaping للغات زي Arabic داخل HTML و CSS؟</summary>
+        <p>حدد lang و dir، استخدم proper font اللي تدعم shaping، تجنب forced letter-spacing اللي يكسر التشكيل، واستخدم unicode-bidi و direction لو في حالات خاصة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>93) ايه افضل practices لاستخدام embedded fonts و subsetting؟</summary>
+        <p>subset الفونتات للغتين/الرموز المطلوبة، استخدم woff2، preload للفونتات الحرجة، و font-display: swap عشان تحسن UX.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>94) ازاي تكتب accessible pagination controls HTML؟</summary>
+        <p>استخدم nav aria-label="Pagination" و list of links مع rel="prev/next"، وفر aria-current="page" للصفحة الحالية و ensure focus management عند التنقل الديناميكي.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>95) ازاي contenteditable elements بتأثر على accessibility و ماذا تعمل عشان تحسنها؟</summary>
+        <p>contenteditable يعطي حرية تحرير لكن مافي semantics. زوّد landmark/role="textbox", aria-multiline, و keyboard shortcuts، وخلي undo/redo handlers و announce changes لو لازم.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>96) ازاي تتعامل مع large lists مع infinite scroll من ناحية accessibility؟</summary>
+        <p>قدم alternative pagination أو provide landmarks، announce loading state مع aria-live، و ensure keyboard users يقدروا يوصلوا لأجزاء الصفحة بعد الload، وممكن تستخدم virtualisation مع caution للfocus.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>97) ازاي HTML بتتعامل مع meta tags اللي بتتحكم في social sharing (og: و twitter:)، وليه مهم تحطهم في head؟</summary>
+        <p>Open Graph و Twitter cards metadata بتتحط في head عشان social crawlers يلتقطوا title, description, image. مهم للappearance على الشبكات الاجتماعية ويأثر على click-through rate.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>98) ايه افضل طريقة للتعامل مع forms متعددة اللغات validation messages؟</summary>
+        <p>store translations server-side أو use i18n libraries، وارسال client messages حسب lang attribute أو user preference. لا تعتمد على browser-native messages لو محتاج localization دقيقة.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>99) ازاي تحل مشكلة flicker لما تستخدم rel="preload" لfonts في بعض browsers؟</summary>
+        <p>استعمل font-display: optional/swap و preload مع correct crossorigin. تجنب تحميل فونتات كبيرة كblocking resource، وقدم fallback fonts بنفس metrics لو ممكن لتقليل shift.</p>
+      </details>
+    </li>
+
+    <li>
+      <details>
+        <summary>100) لو عايز تعمل HTML document قابل للاستخدام كـ component library doc (مثلاً storybook خب) ايه أهم الحاجات اللي تخلي ال docs مفيدة و accessible؟</summary>
+        <p>قدم interactive examples with code snippets, live editable sandboxes (iframe أو template), clear ARIA guidelines, usage examples, keyboard tests, و ensure each example self-contained مع explanations و accessibility notes.</p>
+      </details>
+    </li>
+
+  </ol>
+
+  <p class="meta">لو عايز أحول الملف ده لPDF أو أطلع نسخة مختصرة أو أزود شروحات مرئية ورسومات توضيحية لكل سؤال، قولّي عايز إيه وانا أعمله دلوقتي.</p>
+</body>
+</html>
